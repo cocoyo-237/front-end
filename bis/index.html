@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS DOM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+       <div class="menu">
+        <button class="btn" id="tout">Tout</button>
+       <button class="btn" id="inf50">inf50</button>
+       <button class="btn" id="inf150">inf150</button>
+       </div> 
+       <table >
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Produit</th>
+                <th>PU</th>
+                <th>QTE</th>
+                <th>Total</th>
+                <th>Action</th>
+
+            </tr>
+         </thead>
+         <tbody id="tbBody">
+            <tr>
+                <td>5</td>
+                <td>mangue</td>
+                <td>2345</td>
+                <td>3</td>
+                <td>499</td>
+                
+            </tr>
+            <tr>
+                <td>23</td>
+                <td>Pomme</td>
+                <td>3458</td>
+                <td>23</td>
+                <td>234</td>
+            </tr>
+         </tbody>
+         <tfoot>
+            <tr>
+                <td colspan="4">Montant total</td>
+                <td id="total" colspan="2">5450</td>
+
+            </tr>
+         </tfoot>
+       </table>
+       <form id="form1">
+            <input type="text" name="" id="nomP" placeholder="Nom du produit">
+            <input type="number" name="" id="prixP" placeholder="prix du produit">
+            <input type="number" name="" id="quantite" placeholder="Quantite">
+            <input type="number" name="" id="prix unitaire" placeholder="prix unitaire">
+            <button class="btn" id="soumission">Ajouter</button>
+
+       </form>
+    </main>
+    
+       
+    
+    
+</body>
+</html>
