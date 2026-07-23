@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barre de menu</title>
+
+
+    <style>
+     @import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Noto+Sans+Mende+Kikakui&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        
+        *::before, ::after,  *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Josefin Sans", sans-serif;;
+        }
+        :root{
+            --primary: #faf8f8;
+            --secondary: #130909;
+            --color-over: #f87d7d
+        }
+        nav {
+            background-color: var(--secondary);
+            box-shadow: 0 5px 5px rgba(red, green, blue, alpha);
+            position: sticky;
+            top: 0;
+            z-index: 1000000;
+        }
+        .menu-list {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            list-style: none;
+            color: var(--primary);
+            justify-content: center;
+            align-items: center;
+        }
+        .menu-link {
+            text-decoration: none;
+            color: inherit;
+            padding: 20px 20px;
+            display: block;
+
+        }
+        .menu-link:hover::after{
+            width: 100%;
+        }
+        .menu-item {
+            position: relative;
+            
+        }
+        .menu-item:hover {
+            
+            color: var(--color-over) ;
+            
+        }
+
+        
+        .menu-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            left: 50%;
+            transform: translate(-50%);
+            width: 0;
+            background: var(--primary);
+            transition: all .3s ease;
+        }
+        .menu-item:hover .menu-link::after {
+            width: 100%;
+            background: var(--color-over);
+        }
+        .menu-link.active::after {
+            width: 100%;
+            background-color: var(--color-over);
+        }
+
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+
+
+    }
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: var(--primary);
+        border-radius: 5px;
+        transition: all .3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+
+
+    }
+     .hamburger.active span:nth-child(2) {
+        opacity: 0;
+     }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+        @media(width<768px){
+            .menu-list{
+                flex-direction: column;
+                max-height: 0;
+                overflow: hidden;
+                transition: all .3s ease;
+            }
+            .menu-list.active {
+                max-height: fit-content;
+            }
+            .hamburger {
+                display: flex;
+                
+            }
+            .menu-list.hamburger.active {
+                max-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <button class="hamburger active " id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="menu-list">
+            <li class="menu-item"><a href="#" class="menu-link active ">Acceuil</a></li>
+            <li class="menu-item"><a href="#" class="menu-link">A propos</a></li>
+            <li class="menu-item"><a href="#" class="menu-link">Nos services</a></li>
+            <li class="menu-item"><a href="#" class="menu-link">Contact</a></li>
+        </ul>
+    </nav>
+    <script>
+        const hamburger = document.querySelector("#hamburger");
+        const menuList = document.querySelector(".menu-list");
+        const menuLinks = document.querySelectorAll(".menu-link");
+
+        hamburger.addEventListener("click", () => {
+            menuList.classList.toggle("active");
+            hamburger.classList.toggle("active");
+        })
+
+        menuLinks.forEach(link => {
+            link.addEventListener("click", ()=> {
+                menuList.classList.remove("active");
+            hamburger.classList.remove("active");
+            menuLinks.forEach(li => li.classList.remove("active"));
+            link.classList.toggle("active");
+            })
+        })
+    
+    </script>
+</body>
+</html>
